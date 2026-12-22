@@ -33,6 +33,6 @@ jobs:
         uses: crazy-max/ghaction-github-pages@80cf0dddcbee30a0e5f9da6af0402c3aef8d1856 # v5.1.0
         with:
           target_branch: gh-pages
-          build_dir: docs
+          build_dir: site/build
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
