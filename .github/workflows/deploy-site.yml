@@ -9,6 +9,12 @@ defaults:
   run:
     working-directory: ./site
 
+# Deploy one commit at a time, in order, so an older build that finishes
+# late can't overwrite a newer one on gh-pages.
+concurrency:
+  group: gh-pages-deploy
+  cancel-in-progress: false
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -22,9 +28,11 @@ jobs:
       - name: Use Node.js
         uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
         with:
-          node-version: '24.x'
+          node-version-file: 'site/.nvmrc'
           registry-url: 'https://npm.pkg.github.com'
           scope: '@morganstanley'
+      - name: Use npm 12
+        run: npm install -g npm@12
       - run: npm ci
         env:
           NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -33,6 +41,6 @@ jobs:
         uses: crazy-max/ghaction-github-pages@80cf0dddcbee30a0e5f9da6af0402c3aef8d1856 # v5.1.0
         with:
           target_branch: gh-pages
-          build_dir: docs
+          build_dir: site/build
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

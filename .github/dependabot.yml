@@ -27,6 +27,10 @@ updates:
       directory: '/site'
       schedule:
           interval: 'monthly'
+      groups:
+          docusaurus: # core, preset and plugins must stay on the same version
+              patterns:
+                  - '@docusaurus/*'
 
     # Maintain dependencies for GitHub Actions
     - package-ecosystem: 'github-actions'
